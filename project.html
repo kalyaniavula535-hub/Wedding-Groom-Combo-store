@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Groom Combo Store</title>
+<style>
+body {font-family: Arial; margin:0; background:#f5f5f5;}
+header {background:#0593f1; color:white; padding:15px; text-align:center;}
+.container {padding:20px;
+padding-left: 200px;
+padding-right: 200px;
+}
+.card {background:white; padding:15px; margin:10px; border-radius:10px; box-shadow:0 0 5px gray; display:inline-block; width:250px;}
+.card img{
+    width: 250px;
+    height: 200px;
+}
+button {background:#0593f1; color:white; border:none; padding:10px; cursor:pointer;  }
+select {padding:8px; margin:5px;}
+#result {margin-top:20px; font-weight:bold;}
+</style>
+</head>
+<body>
+
+<header>
+<h1>💍 Groom Combo Set Store </h1>
+</header>
+<h2>Available Combo Sets</h2>
+<div class="container">
+
+
+<div class="card">
+<img src="https://cdn.shopify.com/s/files/1/0632/8559/2306/files/1be7705cdd1b9ebd64a6ad67a46700af_480x480.jpg?v=1693758807">
+<h3>Royal Groom Set</h3>
+<p>Price: ₹25000</p>
+<p>Style: Royal</p>
+<button onclick="addToCart('Royal Groom Set')">Add to Cart</button>
+</div>
+
+<div class="card">
+<img src="https://www.lovelyweddingmall.com/cache/medium/product/8119/7N8dsJPFntZ0FD5lfhxH7k083NZnocG9fpnXNesU.jpeg">
+<h3>Classic Combo</h3>
+<p>Price: ₹10000</p>
+<p>Style: Traditional</p>
+<button onclick="addToCart('Classic Combo')">Add to Cart</button>
+</div>
+
+<div class="card">
+<img src="https://www.weddingchicks.com/wp-content/uploads/2022/09/486a0975.jpg">
+<h3>Modern Groom Pack</h3>
+<p>Price: ₹15000</p>
+<p>Style: Modern</p>
+<button onclick="addToCart('Modern Groom Pack')">Add to Cart</button>
+</div>
+</div>
+<h2>🔍 Smart Recommendation</h2>
+
+<label>Budget:</label>
+<select id="budget">
+<option value="8000">8000</option>
+<option value="10000">10000</option>
+<option value="15000">15000</option>
+<option value="25000">25000</option>
+</select>
+
+<label>Style:</label>
+<select id="style">
+<option value="Traditional">Traditional</option>
+<option value="Modern">Modern</option>
+<option value="Royal">Royal</option>
+</select>
+
+<button onclick="recommend()">Get Recommendation</button>
+
+<div id="result"></div>
+
+<h2>🛒 Cart</h2>
+<ul id="cart"></ul>
+
+</div>
+
+<script>
+let cart = [];
+
+function addToCart(item) {
+cart.push(item);
+updateCart();
+}
+
+function updateCart() {
+let cartList = document.getElementById('cart');
+cartList.innerHTML = '';
+cart.forEach(i => {
+let li = document.createElement('li');
+li.textContent = i;
+cartList.appendChild(li);
+});
+}
+
+function recommend() {
+let budget = document.getElementById('budget').value;
+let style = document.getElementById('style').value;
+let result = '';
+
+if (style === 'Royal' && budget >= 25000) {
+result = 'Recommended: Royal Groom Set';
+} else if (style === 'Traditional' && budget >= 10000) {
+result = 'Recommended: Classic Combo';
+} else if (style === 'Modern' && budget >= 15000) {
+result = 'Recommended: Modern Groom Pack';
+} else {
+result = 'No exact match, try increasing budget';
+}
+
+document.getElementById('result').innerText = result;
+}
+</script>
+
+</body>
+</html>
